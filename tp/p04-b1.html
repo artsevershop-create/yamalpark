@@ -70,6 +70,7 @@
     return '<article class="yp-dh__c" data-yp-tilt><div class="yp-dh__ph">' + ph + '<span class="yp-dh__type">' + (grill ? "Гриль-дом" : h.id.charAt(0) === "b" ? "Беседка" : "Гостевой дом") + '</span></div>' +
       '<div class="yp-dh__b"><h3>' + h.name + '</h3><div class="yp-dh__meta"><span>' + h.guests + ' гостей</span><span>12:00–22:00</span></div>' +
       '<div class="yp-dh__price"><div><b>' + YP.fmtRub(h.wd) + '</b><span>вс–чт</span></div><div><b>' + YP.fmtRub(h.we) + '</b><span>пт, сб, праздники</span></div></div>' +
+      (window.YP && YP.lang !== "ru" ? "" : '<p class="yp-ny">15 декабря — 10 января: ' + YP.fmtRub({g1:10000,g2:12000,g3:12000,h1:15000,h2:15000,b1:6000}[h.id]) + '</p>') +
       '<ul class="yp-dh__feat">' + h.feat.map(function(f){ return "<li>" + f + "</li>"; }).join("") + '</ul>' +
       '<a class="yp-btn yp-btn--red" href="#free" data-yp-pick="' + h.id + '">Даты и цены</a></div></article>';
   }).join("");
@@ -363,6 +364,7 @@
 .yp-wk__stage video.is-on{opacity:1;transform:none}
 .yp-wk__stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,10,16,.55),transparent 22%,transparent 62%,rgba(6,10,16,.8))}
 .yp-wk__bars{position:absolute;left:22px;right:22px;top:18px;z-index:2;display:flex;gap:6px}
+/*YP-TAP: на телефоне полоски-истории не ловят нажатия, есть кнопки ниже*/@media (hover:none),(max-width:640px){.yp-wk__bars{pointer-events:none}}
 .yp-wk__bars button{flex:1;height:20px;border:0;padding:8px 0;background-clip:content-box!important;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden;cursor:pointer}
 .yp-wk__bars i{display:block;height:100%;width:0;background:#fff}
 .yp-wk__bars button.is-done i{width:100%}

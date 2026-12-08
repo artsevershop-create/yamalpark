@@ -353,6 +353,7 @@
 .yp-wk__stage video.is-on{opacity:1;transform:none}
 .yp-wk__stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,10,16,.55),transparent 22%,transparent 62%,rgba(6,10,16,.8))}
 .yp-wk__bars{position:absolute;left:22px;right:22px;top:18px;z-index:2;display:flex;gap:6px}
+/*YP-TAP: на телефоне полоски-истории не ловят нажатия, есть кнопки ниже*/@media (hover:none),(max-width:640px){.yp-wk__bars{pointer-events:none}}
 .yp-wk__bars button{flex:1;height:20px;border:0;padding:8px 0;background-clip:content-box!important;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden;cursor:pointer}
 .yp-wk__bars i{display:block;height:100%;width:0;background:#fff}
 .yp-wk__bars button.is-done i{width:100%}
@@ -695,18 +696,18 @@ window.YP_MAP = [
   {n:"е", cat:"zoo",    name:"Вольер с енотами", pts:[[33.0,27.7]], text:"Два енота — над вольером рысей.", page:"/zoo"},
   {n:"к", cat:"zoo",    name:"Вольер с кроликами", pts:[[36.7,25.4]], text:"Кролики — любимцы детей.", page:"/zoo"},
   {n:"з", cat:"zoo",    name:"Вольер с косулей и козами", pts:[[44.5,25.4]], text:"Косуля и две козы в общем вольере.", page:"/zoo"},
-  {n:6,  cat:"grill",   name:"Гостевой дом №1", pts:[[91.3,40.4]], text:"20–25 гостей · 8 000 / 12 000 ₽ в день.", page:"/grill"},
-  {n:7,  cat:"grill",   name:"Гостевой дом №2", pts:[[82.8,46.8]], text:"20–25 гостей · 8 000 / 12 000 ₽ в день.", page:"/grill"},
-  {n:8,  cat:"grill",   name:"Летняя беседка", pts:[[69.3,13.2]], text:"До 15 гостей · 6 000 ₽ в день · 12:00–22:00.", page:"/grill"},
-  {n:9,  cat:"grill",   name:"Гриль-дом №1", pts:[[54.6,14.5]], text:"15–20 гостей · 6 000 / 8 000 ₽ в день.", page:"/grill"},
-  {n:10, cat:"grill",   name:"Гриль-дом №2", pts:[[47.9,14.7]], text:"15–20 гостей · 8 000 / 10 000 ₽ в день.", page:"/grill"},
-  {n:11, cat:"grill",   name:"Гриль-дом №3", pts:[[41.3,14.7]], text:"15–20 гостей · 8 000 / 10 000 ₽ в день.", page:"/grill"},
-  {n:12, cat:"etno",    name:"Чум и смотровая площадка", pts:[[65.4,69.6]], text:"Обогретый чум на 15–20 гостей · 12 000 ₽ пн–чт, 15 000 ₽ пт–вс.", page:"/etno"},
+  {n:6,  ny:"15 000 ₽", cat:"grill",   name:"Гостевой дом №1", pts:[[91.3,40.4]], text:"20–25 гостей · 8 000 / 12 000 ₽ в день.", page:"/grill"},
+  {n:7,  ny:"15 000 ₽", cat:"grill",   name:"Гостевой дом №2", pts:[[82.8,46.8]], text:"20–25 гостей · 8 000 / 12 000 ₽ в день.", page:"/grill"},
+  {n:8,  ny:"6 000 ₽", cat:"grill",   name:"Летняя беседка", pts:[[69.3,13.2]], text:"До 15 гостей · 6 000 ₽ в день · 12:00–22:00.", page:"/grill"},
+  {n:9,  ny:"10 000 ₽", cat:"grill",   name:"Гриль-дом №1", pts:[[54.6,14.5]], text:"15–20 гостей · 6 000 / 8 000 ₽ в день.", page:"/grill"},
+  {n:10, ny:"12 000 ₽", cat:"grill",   name:"Гриль-дом №2", pts:[[47.9,14.7]], text:"15–20 гостей · 8 000 / 10 000 ₽ в день.", page:"/grill"},
+  {n:11, ny:"12 000 ₽", cat:"grill",   name:"Гриль-дом №3", pts:[[41.3,14.7]], text:"15–20 гостей · 8 000 / 10 000 ₽ в день.", page:"/grill"},
+  {n:12, ny:"12 000 / 15 000 ₽", cat:"etno",    name:"Чум и смотровая площадка", pts:[[65.4,69.6]], text:"Обогретый чум на 15–20 гостей · 12 000 ₽ пн–чт, 15 000 ₽ пт–вс.", page:"/etno"},
   {n:13, cat:"stay",    name:"Шатёр «Сияние севера»", pts:[[80.6,68.2]], text:"Шатёр до 20 гостей для мероприятий и смотровая площадка.", page:"/events"},
-  {n:14, cat:"stay",    name:"Купольный домик", pts:[[90.4,48.6]], text:"Глэмпинг · от 9 000 ₽ в сутки.", page:"/glamping"},
-  {n:15, cat:"stay",    name:"Дом с террасой «Медведь»", pts:[[8.4,71.6]], text:"Глэмпинг · 50 м² · от 8 000 ₽ в сутки.", page:"/glamping"},
-  {n:16, cat:"stay",    name:"Дом с террасой «Волк»", pts:[[17.4,63.8]], text:"Глэмпинг · 50 м² · от 8 000 ₽ в сутки.", page:"/glamping"},
-  {n:17, cat:"banya",   name:"Баня «Черника»", pts:[[8.2,40.4]], text:"На дровах, до 8 гостей · от 2 500 ₽/час.", page:"/bani"},
+  {n:14, ny:"13 000 ₽", cat:"stay",    name:"Купольный домик", pts:[[90.4,48.6]], text:"Глэмпинг · от 9 000 ₽ в сутки.", page:"/glamping"},
+  {n:15, ny:"15 000 ₽", cat:"stay",    name:"Дом с террасой «Медведь»", pts:[[8.4,71.6]], text:"Глэмпинг · 50 м² · от 8 000 ₽ в сутки.", page:"/glamping"},
+  {n:16, ny:"15 000 ₽", cat:"stay",    name:"Дом с террасой «Волк»", pts:[[17.4,63.8]], text:"Глэмпинг · 50 м² · от 8 000 ₽ в сутки.", page:"/glamping"},
+  {n:17, ny:"от 5 000 ₽/час", cat:"banya",   name:"Баня «Черника»", pts:[[8.2,40.4]], text:"На дровах, до 8 гостей · от 2 500 ₽/час.", page:"/bani"},
   {n:18, cat:"banya",   name:"Баня «Морошка»", pts:[[14.2,32.2]], text:"Парная и аромасауна с Алисой · до 10 гостей.", page:"/bani"},
   {n:19, cat:"banya",   name:"Баня «Брусника»", pts:[[25.4,32.2]], text:"Парная с Алисой и хаммам · до 10 гостей.", page:"/bani"},
   {n:20, cat:"stay",    name:"Банкетный комплекс", pts:[[55.2,30.4]], text:"Зал под куполом на 100–150 гостей.", page:"/events"},
@@ -738,7 +739,7 @@ window.YP_MAP = [
     pins.forEach(function(p){ p.classList.toggle("is-on", +p.getAttribute("data-i") === i); });
     legend.querySelectorAll("button").forEach(function(b){ b.classList.toggle("is-on", +b.getAttribute("data-i") === i); });
     pop.style.setProperty("--c", COL[o.cat]);
-    pop.innerHTML = '<button class="x" type="button" aria-label="Закрыть">×</button><span class="tag"><i></i>' + CATN[o.cat] + "</span><h4>" + o.n + ". " + o.name + "</h4>" + (o.text ? "<p>" + o.text + "</p>" : "") + (o.page ? '<a href="' + o.page + '">Подробнее →</a>' : "");
+    pop.innerHTML = '<button class="x" type="button" aria-label="Закрыть">×</button><span class="tag"><i></i>' + CATN[o.cat] + "</span><h4>" + o.n + ". " + o.name + "</h4>" + (o.text ? "<p>" + o.text + "</p>" : "") + (o.ny && !(window.YP && YP.lang !== "ru") ? '<p class="yp-ny">15 декабря — 10 января: ' + o.ny + "</p>" : "") + (o.page ? '<a href="' + o.page + '">Подробнее →</a>' : "");
     pop.hidden = false;
     var x = anchor.offsetLeft + 15, y = anchor.offsetTop + 15, w = mc.clientWidth;
     var left = Math.max(10, Math.min(x - 140, w - 290)), top = y - pop.offsetHeight - 22;

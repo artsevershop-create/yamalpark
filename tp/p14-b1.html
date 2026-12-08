@@ -69,6 +69,7 @@
 .yp-wk__stage video.is-on{opacity:1;transform:none}
 .yp-wk__stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,10,16,.55),transparent 22%,transparent 62%,rgba(6,10,16,.8))}
 .yp-wk__bars{position:absolute;left:22px;right:22px;top:18px;z-index:2;display:flex;gap:6px}
+/*YP-TAP: на телефоне полоски-истории не ловят нажатия, есть кнопки ниже*/@media (hover:none),(max-width:640px){.yp-wk__bars{pointer-events:none}}
 .yp-wk__bars button{flex:1;height:20px;border:0;padding:8px 0;background-clip:content-box!important;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden;cursor:pointer}
 .yp-wk__bars i{display:block;height:100%;width:0;background:#fff}
 .yp-wk__bars button.is-done i{width:100%}

@@ -623,8 +623,10 @@
   var intro = null;
   if(motion){
     G.set(stars, {opacity:0}); G.set(trees, {opacity:0, y:40});
-    G.set([l1, l2], {"--p":"-30%", opacity:0, letterSpacing:"0.35em", filter:"blur(14px)"});
-    G.set(chips.concat([skyBox, book]), {opacity:0, y:24}); G.set(kicker, {opacity:0, y:12}); G.set(svc.children, {opacity:0, y:20}); G.set(q(".yp-hero__hint"), {opacity:0});
+    /* заголовок виден с первого кадра (иначе LCP ждёт интро — было 13 с на телефоне); он только «собирается» из размытия.
+       Без letter-spacing: оно меняет ширину строк и двигает вёрстку. 18.11.2026 */
+    G.set([l1, l2], {filter:"blur(10px)", scale:1.04});
+    G.set(chips.concat([skyBox, book]), {opacity:0, y:24}); G.set(kicker, {y:12}); G.set(svc.children, {opacity:0, y:20}); G.set(q(".yp-hero__hint"), {opacity:0});
     intro = G.timeline({defaults:{ease:"expo.out"}, onComplete:function(){ buildScroll(); }});
     intro.to(stars, {opacity:1, duration:1.6, ease:"power2.out", stagger:.3}, 0)
       .to(trees, {opacity:1, y:0, duration:1.6, ease:"power3.out"}, .1)
@@ -632,9 +634,9 @@
       .to(A, {rev:1, duration:2.4, ease:"power2.inOut"}, .5)
       .to(A, {inten:1.45, duration:1.3, ease:"power2.in"}, .5)
       .to(A, {inten:1, duration:1.4, ease:"power2.out"}, 1.8)
-      .to(l1, {"--p":"130%", opacity:1, letterSpacing:"-0.035em", filter:"blur(0px)", duration:1.6, ease:"power3.out"}, 1.0)
-      .to(l2, {"--p":"130%", opacity:1, letterSpacing:"-0.035em", filter:"blur(0px)", duration:1.6, ease:"power3.out"}, 1.25)
-      .to(kicker, {opacity:1, y:0, duration:1.2}, .9)
+      .to(l1, {filter:"blur(0px)", scale:1, duration:1.6, ease:"power3.out"}, .3)
+      .to(l2, {filter:"blur(0px)", scale:1, duration:1.6, ease:"power3.out"}, .45)
+      .to(kicker, {y:0, duration:1.2}, .3)
       .to(svc.children, {opacity:1, y:0, duration:1, stagger:.09}, 1.9)
       .to(chips, {opacity:1, y:0, duration:.9, stagger:.08}, 2.2)
       .to([skyBox, book], {opacity:1, y:0, duration:1.1, stagger:.12}, 2.4)
